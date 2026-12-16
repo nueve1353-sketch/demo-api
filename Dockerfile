@@ -6,6 +6,7 @@ RUN npm ci --omit=dev
 
 # ---- Étape 2 : image finale (D1) ----
 FROM node:22-alpine
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-v*
 # D4 : mode production
 ENV NODE_ENV=production
 WORKDIR /app
